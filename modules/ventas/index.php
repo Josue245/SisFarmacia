@@ -73,25 +73,38 @@ $clientes = $conexion->query("
                         </select>
                     </div>
 
+                    <!-- ✅ METODO PAGO -->
+                    <div class="mb-3">
+                        <label>Método de pago</label>
+                        <select id="metodo_pago" class="form-select">
+                            <option value="efectivo" selected>Efectivo</option>
+                            <option value="yape">Yape</option>
+                            <option value="plin">Plin</option>
+                        </select>
+                        <small class="text-muted">Si eliges Yape/Plin, se asume pago exacto.</small>
+                    </div>
+
                     <div class="d-flex justify-content-between fs-4">
                         <strong>TOTAL:</strong>
                         <strong id="total_venta"><?= getMoneda(); ?>0.00</strong>
                     </div>
 
-                    <div class="mb-3">
-    <label>Monto pagado</label>
-    <input type="number" id="monto_pagado"
-           class="form-control"
-           min="0"
-           step="0.01"
-           placeholder="Ingrese monto">
-</div>
+                    <!-- ✅ BLOQUE EFECTIVO -->
+                    <div id="bloque_efectivo">
+                        <div class="mb-3">
+                            <label>Monto pagado</label>
+                            <input type="number" id="monto_pagado"
+                                   class="form-control"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="Ingrese monto">
+                        </div>
 
-<div class="d-flex justify-content-between">
-    <span>Vuelto:</span>
-    <strong id="vuelto"><?= getMoneda(); ?>0.00</strong>
-</div>
-
+                        <div class="d-flex justify-content-between">
+                            <span>Vuelto:</span>
+                            <strong id="vuelto"><?= getMoneda(); ?>0.00</strong>
+                        </div>
+                    </div>
 
                     <hr>
 
@@ -107,7 +120,6 @@ $clientes = $conexion->query("
     </div>
 </div>
 
-<!-- ✅ SOLO ESTE JS -->
 <script src="/mi_sistema/assets/js/ventas.js"></script>
 
 <?php require_once __DIR__ . '/../../includes/footer.php'; ?>

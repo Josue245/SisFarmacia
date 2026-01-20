@@ -24,8 +24,42 @@ $sql = "
 $resultado = $conexion->query($sql);
 ?>
 
+<style>
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: #06B6D4;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.btn-volver:hover {
+    background: #0891B2;
+    color: #ffffff;
+    transform: translateX(-3px);
+}
+
+.btn-volver i {
+    font-size: 1rem;
+}
+</style>
+
 <div class="container-fluid">
-    <h1 class="mt-4 text-danger">
+    <div class="mb-3">
+        <a href="/mi_sistema/index.php" class="btn-volver">
+            <i class="fas fa-arrow-left"></i>
+            Volver
+        </a>
+    </div>
+
+    <h1 class="mt-2 text-danger">
         <i class="fas fa-skull-crossbones"></i> Medicamentos Vencidos
     </h1>
 
